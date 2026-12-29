@@ -22,3 +22,13 @@ jobs:
     steps:
       - name: hello
         run: uname -a && nproc && free -m | head -2
+  probe-latest:
+    runs-on: macos-latest
+    steps:
+      - name: info
+        run: uname -a && sysctl -n hw.memsize hw.ncpu && sw_vers
+  probe-14:
+    runs-on: macos-14
+    steps:
+      - name: info
+        run: uname -a && sysctl -n hw.memsize hw.ncpu && sw_vers
