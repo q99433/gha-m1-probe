@@ -17,3 +17,8 @@ jobs:
           python3 -V || true
           which python3 python3.12 python3.11 2>/dev/null || true
           sysctl -n hw.model 2>/dev/null || true
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hello
+        run: uname -a && nproc && free -m | head -2
