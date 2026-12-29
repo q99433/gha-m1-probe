@@ -1,0 +1,19 @@
+name: m1-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  probe:
+    runs-on: macos-15
+    steps:
+      - name: probe
+        run: |
+          uname -a
+          sw_vers
+          echo "cpu: $(sysctl -n machdep.cpu.brand_string 2>/dev/null || true)"
+          echo "mem bytes: $(sysctl -n hw.memsize)  cpus: $(sysctl -n hw.ncpu)"
+          df -h /
+          python3 -V || true
+          which python3 python3.12 python3.11 2>/dev/null || true
+          sysctl -n hw.model 2>/dev/null || true
