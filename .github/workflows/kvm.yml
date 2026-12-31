@@ -1,0 +1,18 @@
+name: kvm-test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  kvm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          echo "cpus=$(nproc)"; free -m | head -2
+          ls -l /dev/kvm 2>&1 || echo NO_DEV_KVM
+          grep -m1 -o -E 'vmx|svm' /proc/cpuinfo || echo NO_VMX_FLAG
+      - name: enable-kvm
+        run: |
+          sudo chmod 666 /dev/kvm 2>&1 || true
+          ls -l /dev/kvm 2>&1 || true
